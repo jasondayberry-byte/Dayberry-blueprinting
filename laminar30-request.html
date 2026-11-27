@@ -33,7 +33,7 @@ form{background:var(--card);border:1px solid var(--line);padding:clamp(20px,4vw,
 <fieldset><legend>03 / What are you interested in?</legend><div class="grid">
 <div class="field"><label for="quantity">Laminar30 configuration *</label><select id="quantity" name="quantity" required><option value="">Select option</option><option>Pair</option><option>Single</option><option>Need fitment advice</option></select></div>
 <div class="field"><label for="stage">Your timeline</label><select id="stage" name="stage"><option>Just researching</option><option>Ready to discuss a quote</option><option>Interested in next production batch</option></select></div>
-<div class="field wide"><label for="notes">Additional questions</label><textarea id="notes" name="notes" maxlength="1000" placeholder="Optional notes about installation, shipping, custom fitment..."></textarea></div>
+<div class="field wide" style="border:1px solid #555960;border-left:3px solid #c32a32;padding:16px"><label for="promoCode">Exclusive offer / 20% off</label><input id="promoCode" name="promo_code" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Enter your promotional code" aria-describedby="promoHelp"><p class="note" id="promoHelp" style="margin:8px 0 0">Heard the code in our reel? Enter it here to request 20% off your LAMINAR30 product price. Shipping is excluded from the discount. Code eligibility and final pricing are confirmed with your quote.</p></div><div class="field wide"><label for="notes">Additional questions</label><textarea id="notes" name="notes" maxlength="1000" placeholder="Optional notes about installation, shipping, custom fitment..."></textarea></div>
 </div></fieldset>
 <label class="check"><input id="permission" name="contact_consent" value="Agreed to inquiry processing via Formspree" type="checkbox" required><span>I agree to have my information sent to Dayberry Blueprinting using Formspree for a response to this inquiry. This does not reserve a product or authorize a deposit.</span></label>
 <p class="note">Your details are transmitted through the third-party Formspree service to Dayberry Blueprinting for follow-up. Please do not include payment or sensitive personal information. Submitting an inquiry does not reserve a product or authorize a deposit.</p>
@@ -49,7 +49,7 @@ const status=document.getElementById('status');
 const emailLink=document.getElementById('emailFallback');
 function refreshEmailFallback(){
  const data=new FormData(form);
- const keys=[['Full name','name'],['Email','email'],['Phone','phone'],['Instagram','instagram'],['Location','location'],['Year','year'],['Make','make'],['Model','model'],['Engine','engine'],['Exhaust layout','layout'],['Pipe diameter','diameter'],['Current setup','current'],['Desired sound','goal'],['Modifications','mods'],['Configuration','quantity'],['Timeline','stage'],['Notes','notes']];
+ const keys=[['Full name','name'],['Email','email'],['Phone','phone'],['Instagram','instagram'],['Location','location'],['Year','year'],['Make','make'],['Model','model'],['Engine','engine'],['Exhaust layout','layout'],['Pipe diameter','diameter'],['Current setup','current'],['Desired sound','goal'],['Modifications','mods'],['Configuration','quantity'],['Timeline','stage'],['Promo code','promo_code'],['Notes','notes']];
  const body=keys.map(([label,key])=>label+': '+(data.get(key)||'')).join(String.fromCharCode(10));
  emailLink.href='mailto:Jasondayberry@gmail.com?subject='+encodeURIComponent('Laminar30 Fitment Inquiry')+'&body='+encodeURIComponent(body);
 }
