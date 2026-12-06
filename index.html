@@ -1,591 +1,483 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050505">
-  <title>Dayberry Blueprinting | Not Assembled. Engineered.</title>
-  <style>
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{background:#050505;color:#f3f3f3;font-family:Arial,Helvetica,sans-serif;line-height:1.6;overflow-x:hidden}
-    img{display:block;max-width:100%}
-    a{color:inherit;text-decoration:none}
-    .red{color:#d61111}
-
-    .hero{
-      min-height:100svh;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:42px 18px;
-      background:linear-gradient(180deg,#050505,#090909);
-      border-bottom:2px solid #a80000
-    }
-    .hero-card{
-      width:min(940px,100%);
-      background:rgba(0,0,0,.34);
-      border:1px solid rgba(255,255,255,.1);
-      padding:28px 18px 34px;
-      text-align:center;
-      backdrop-filter:blur(4px)
-    }
-    .logo-window{
-      width:min(620px,100%);
-      height:145px;
-      overflow:hidden;
-      margin:0 auto 18px;
-      background:#000
-    }
-    .logo-window img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      object-position:center 51%
-    }
-    h1{
-      font-size:clamp(2.35rem,8vw,5.2rem);
-      line-height:1.02;
-      text-transform:uppercase;
-      letter-spacing:2px
-    }
-    .tagline{
-      margin-top:12px;
-      text-transform:uppercase;
-      letter-spacing:4px;
-      color:#d3d3d3;
-      font-size:clamp(.82rem,2.3vw,1.05rem)
-    }
-    .hero-copy{
-      max-width:760px;
-      margin:23px auto 0;
-      color:#ddd;
-      font-size:1.08rem
-    }
-    .hero-buttons{
-      display:flex;
-      flex-wrap:wrap;
-      justify-content:center;
-      gap:14px;
-      margin-top:28px
-    }
-    .button{
-      display:inline-block;
-      min-width:180px;
-      padding:14px 22px;
-      background:#ad0000;
-      border:1px solid #e21b1b;
-      color:#fff;
-      text-transform:uppercase;
-      font-weight:800;
-      letter-spacing:.6px
-    }
-    .button.secondary{background:rgba(0,0,0,.35);border-color:#777}
-
-    main{background:#050505}
-    section{padding:72px 18px;background:#050505}
-    section:nth-of-type(even){background:#080808}
-    .inner{width:min(1140px,100%);margin:auto}
-    .dark{background:#090909;border-top:1px solid #202020;border-bottom:1px solid #202020}
-    .section-title{text-align:center;margin-bottom:38px}
-    .section-title h2{font-size:clamp(2rem,7vw,3.1rem);text-transform:uppercase;line-height:1.05;letter-spacing:1.4px}
-    .section-title p{max-width:760px;margin:10px auto 0;color:#9f9f9f}
-
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .card{background:linear-gradient(145deg,#111,#080808);border:1px solid #282828;border-top:3px solid #b20000;padding:26px;min-height:220px}
-    .card h3{font-size:1.45rem;margin-bottom:11px}
-    .card p{color:#b0b0b0}
-    .eyebrow{display:block;margin-top:17px;color:#d61111;text-transform:uppercase;font-weight:800;font-size:.85rem;letter-spacing:1px}
-
-    .split{display:grid;grid-template-columns:1.12fr .88fr;gap:22px}
-    .panel{background:#0d0d0d;border:1px solid #2a2a2a;padding:28px}
-    .panel h3{font-size:clamp(2rem,6vw,2.9rem);margin-bottom:15px}
-    .panel p{color:#b8b8b8;margin-bottom:14px}
-    .spec{padding:13px 0;border-bottom:1px solid #262626;color:#c9c9c9}
-    .spec:last-child{border-bottom:0}
-    .spec strong{color:#d61111}
-
-    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .price-card{background:#0c0c0c;border:1px solid #292929;padding:28px;text-align:center}
-    .price-card.featured{border-color:#9f1515;box-shadow:inset 0 3px 0 #c51515}
-    .price-card h3{text-transform:uppercase;font-size:1.1rem;letter-spacing:.8px}
-    .price{font-size:clamp(2.3rem,7vw,3.6rem);font-weight:900;margin:10px 0;color:#fff}
-    .price-card p{color:#aaa}
-    .price-note{text-align:center;color:#8e8e8e;margin-top:18px;font-size:.94rem}
-
-    .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-    .gallery-card{background:#0a0a0a;border:1px solid #272727;overflow:hidden}
-    .featured-production{grid-column:1/-1}
-    .featured-production .gallery-media img{max-height:900px}
-    .gallery-media{background:#000;display:flex;align-items:center;justify-content:center;padding:10px}
-    .gallery-media img{width:100%;height:auto;max-height:780px;object-fit:contain;object-position:center;background:#000}
-    .gallery-copy{padding:20px}
-    .gallery-copy h4{text-transform:uppercase;letter-spacing:.8px;font-size:1.08rem;margin-bottom:6px}
-    .gallery-copy p{color:#cfcfcf}
-
-    .data-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:center}
-    .data-copy{border-left:4px solid #b20000;padding-left:22px}
-    .data-copy h3{font-size:clamp(2rem,7vw,3rem);text-transform:uppercase;line-height:1.06;margin-bottom:16px}
-    .data-copy p{color:#b6b6b6;margin-bottom:14px}
-    .spectro-crop{height:720px;overflow:hidden;background:#000;border:1px solid #272727;position:relative}
-    .spectro-crop img{
-      width:100%;
-      height:820px;
-      object-fit:cover;
-      object-position:center 57%;
-      transform:translateY(-56px);
-      background:#000
-    }
-
-    .truck-section{padding:72px 18px;background:#050505}
-    .truck-frame{width:min(1140px,100%);margin:auto;border:1px solid #282828;background:#000;overflow:hidden}
-    .truck-photo{height:440px;background:#000;overflow:hidden}
-    .truck-photo img{width:100%;height:100%;object-fit:cover;object-position:center 51%;background:#000}
-    .truck-copy-box{padding:28px 22px 30px;text-align:center;background:#090909;border-top:1px solid #282828}
-    .truck-copy-box h2{font-size:clamp(2rem,8vw,4rem);text-transform:uppercase;line-height:1.04}
-    .truck-copy-box p{max-width:760px;margin:13px auto 0;color:#ddd}
-
-    .engine-section{padding:72px 18px;background:#070707}
-    .engine-frame{width:min(1100px,100%);margin:auto;background:#000;border:1px solid #292929;overflow:hidden}
-    .engine-photo{height:520px;overflow:hidden;background:#000;position:relative}
-    .engine-photo img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      object-position:center 50%;
-      transform:scale(2.15);
-      transform-origin:center center;
-    }
-    .engine-copy{padding:24px 22px 28px;text-align:center}
-    .engine-copy h2{font-size:clamp(2rem,7vw,3.2rem);text-transform:uppercase;line-height:1.05}
-    .engine-copy p{max-width:760px;margin:10px auto 0;color:#aaa}
-
-    footer{background:#000;text-align:center;padding:40px 18px;border-top:2px solid #a80000}
-    footer h2{text-transform:uppercase;letter-spacing:2px}
-    footer p{color:#777;margin-top:8px}
-
-    @media(min-width:901px){
-      
-    }
-    @media(max-width:900px){
-      .cards,.split,.pricing-grid,.gallery,.data-grid{grid-template-columns:1fr}
-      
-      .logo-window{height:125px}
-      .spectro-crop{height:690px}
-      .spectro-crop img{height:790px;transform:translateY(-50px)}
-      .truck-photo{height:360px}
-      .truck-photo img{object-position:center 51%}
-      .engine-photo{height:360px}
-      .engine-photo img{transform:scale(2.35);object-position:center 50%}
-    }
-  
-/* Premium editorial refinement — original image pixels untouched */
-:root{--red:#d52932;--silver:#e9eaeb}
-body{font-family:Inter,Arial,Helvetica,sans-serif;letter-spacing:.005em}
-.hero{min-height:88svh;background:radial-gradient(ellipse at 65% 5%,#321316 0%,#111113 34%,#050505 76%);position:relative}
-.hero:after{content:"";position:absolute;bottom:0;left:5%;right:5%;height:1px;background:linear-gradient(90deg,transparent,#a12b31,transparent)}
-.hero-card{border:0;background:transparent;backdrop-filter:none;max-width:900px}
-.logo-window{height:170px;background:transparent;width:min(700px,100%);overflow:visible}
-.logo-window img{object-fit:contain}
-.hero-kicker{font-size:11px;letter-spacing:.31em;color:#db777c;font-weight:800;margin:10px 0 20px}
-h1{font-weight:900;letter-spacing:-.048em;text-transform:none}
-.tagline{color:#dadada;letter-spacing:.25em}
-.hero-copy{color:#b7bbc1;max-width:580px}
-.button{background:#b71c25;border:1px solid #b71c25;transition:background .2s,transform .2s}
-.button:hover{background:#ed3039;transform:translateY(-2px)}
-.button.secondary{border-color:#515257;background:#151517}
-section{padding-block:95px}
-.section-title h2{letter-spacing:-.04em}
-.section-title p{color:#aeb0b5}
-.gallery{gap:20px}
-.gallery-card{border:1px solid #343438;background:linear-gradient(160deg,#121316,#080809);border-radius:3px}
-.gallery-media{padding:0;background:#0a0a0b;min-height:225px}
-.gallery-media img{width:100%;height:340px;max-height:none;object-fit:contain}
-.gallery-copy{padding:18px 22px 24px;border-top:1px solid #26272a}
-.gallery-copy h4{letter-spacing:.12em;font-size:.92rem}
-.gallery-copy p{font-size:.91rem;color:#aaa}
-.card,.panel,.price-card{border-color:#2c2d30;background:linear-gradient(150deg,#131417,#080809)}
-@media(max-width:900px){section{padding-block:65px}.gallery-media img{height:auto;max-height:380px}.hero{min-height:82svh}.logo-window{height:135px}.hero-kicker{letter-spacing:.18em}}
-
-/* Larger original product imagery, mobile first */
-.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.gallery-media{padding:0;min-height:0}
-.gallery-media img{width:100%;height:auto!important;max-height:none!important;object-fit:contain}
-@media(max-width:900px){.gallery{grid-template-columns:1fr;gap:24px}.gallery-media img{width:100%;height:auto!important;max-height:none!important}}
-
-/* Full-width mobile showcase, applied after all older styles */
-@media(max-width:900px){
- .gallery{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:30px!important}
- .gallery-card{width:100%;min-width:0}
- .gallery-media{padding:0!important;min-height:0!important;display:block!important}
- .gallery-media img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
-}
-
-/* Homepage hero logo: enlarge the original artwork without modifying the image */
-.logo-window{
-  width:min(560px,100%);
-  height:180px;
-  overflow:hidden;
-  margin:0 auto 22px;
-  background:#000;
-}
-.logo-window img{
-  display:block;
-  width:100%;
-  height:100%;
-  max-width:none;
-  object-fit:cover;
-  object-position:center center;
-}
-@media(max-width:900px){
-  .logo-window{
-    width:min(360px,100%);
-    height:138px;
-    margin-bottom:23px;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dayberry Blueprinting | Laminar30 APCS — Not Assembled. Engineered.</title>
+<meta name="description" content="The Laminar30 APCS (Acoustic Pulse Conditioning System) by Dayberry Blueprinting, Kent, Washington. Zero rasp, zero drone, clean to 6,500 RPM. 14-gauge 304 stainless, TIG welded and back-purged. Tested on a cammed 2018 GMC Sierra: 361 whp / 381 lb-ft.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a; --panel:#101010; --panel2:#141414;
+    --line:#222222; --line-soft:#1a1a1a;
+    --text:#f2f0eb; --muted:#8f8f8f; --faint:#5c5c5c;
+    --accent:#e01b22; --accent-hi:#ff3b41;
   }
-}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.stat-num,.btn,.wordmark{font-family:'Archivo',system-ui,sans-serif}
+  a{color:inherit}
+  img{max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  section{scroll-margin-top:84px}
 
-/* Premium truck editorial showcase */
-.truck-editorial{background:linear-gradient(180deg,#090a0d 0%,#050505 100%);border-top:1px solid #303036}
-.truck-editorial .editorial-heading{max-width:850px;margin:0 auto 36px;text-align:center}
-.truck-editorial .editorial-heading .eyebrow{margin:0 0 16px;color:#de6870;letter-spacing:.18em}
-.truck-editorial .editorial-heading h2{font-size:clamp(2.4rem,8vw,4.8rem);line-height:1;letter-spacing:-.055em;text-transform:none;margin-bottom:17px}
-.truck-editorial .editorial-heading p{color:#aeb1b8;max-width:620px;margin:auto}
-.truck-showcase{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.truck-tile{position:relative;overflow:hidden;border:1px solid #34363d;background:#101114}
-.truck-tile img{width:100%;height:410px;object-fit:cover;transition:transform .4s ease}
-.truck-tile:hover img{transform:scale(1.025)}
-.truck-tile:first-child{grid-column:1/-1}
-.truck-tile:first-child img{height:490px;object-position:center 54%}
-.truck-tile figcaption{padding:20px 22px;background:linear-gradient(130deg,#15161a,#09090a)}
-.truck-tile h3{font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
-.truck-tile p{font-size:.9rem;color:#a7aab0}
-.truck-credit{font-size:.76rem!important;color:#8d929b!important;margin-top:8px}
-.truck-editorial .disclaimer{font-size:12px;color:#858991;text-align:center;margin:23px auto 0;max-width:720px}
-@media(max-width:760px){.truck-showcase{grid-template-columns:1fr;gap:17px}.truck-tile:first-child{grid-column:auto}.truck-tile img,.truck-tile:first-child img{height:265px}.truck-tile figcaption{padding:18px}.truck-editorial .editorial-heading{margin-bottom:28px}}
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .wordmark{display:flex;align-items:center;text-decoration:none;line-height:1}
+  .wordmark .logo-img{height:38px;width:auto;display:block}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+  .nav-links a:hover{color:var(--text)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;
+       padding:14px 26px;font-size:.92rem;letter-spacing:.04em;border:1px solid var(--accent);border-radius:2px;
+       transition:background .15s ease,border-color .15s ease}
+  .btn:hover{background:var(--accent-hi);border-color:var(--accent-hi)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid #3a3a3a}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.small{padding:10px 18px;font-size:.82rem}
+  @media(max-width:760px){
+    .nav-links a:not(.btn){display:none}
+  }
 
-#build-gallery .gallery figure{overflow:hidden}#build-gallery .gallery img{width:100%;height:100%;max-height:540px;object-fit:cover;display:block}#build-gallery .gallery figure[hidden]{display:none!important}
+  /* ---------- Hero ---------- */
+  .hero{padding:88px 0 64px;background:radial-gradient(1000px 480px at 82% -10%,rgba(224,27,34,.07),transparent 60%),linear-gradient(rgba(10,10,10,.93),rgba(10,10,10,.93)),url('logo-db.jpg') center/cover no-repeat}
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:.3em;font-size:.74rem;text-transform:uppercase;margin-bottom:22px}
+  .hero h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:900;line-height:.98;letter-spacing:-.015em;text-transform:uppercase;max-width:14ch}
+  .hero h1 .dim{color:#6f6f6f}
+  .hero .lede{color:var(--muted);font-size:1.12rem;max-width:58ch;margin:26px 0 32px}
+  .hero .lede strong{color:var(--text);font-weight:600}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  @media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+  .hero-poster{border:1px solid var(--line);background:#000}
+  .hero-poster img{width:100%;display:block;max-height:660px;object-fit:contain}
+  @media(max-width:880px){.hero-poster img{max-height:560px}}
+  .hero-poster figcaption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 16px;color:var(--faint);font-size:.8rem;letter-spacing:.04em;border-top:1px solid var(--line-soft)}
 
-#build-gallery .gallery{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important}
-#build-gallery .db-feature{grid-column:1/-1}
-#build-gallery .gallery figure{margin:0;background:#101114;border:1px solid #303238;overflow:hidden}
-#build-gallery .gallery img{display:block;width:100%;height:300px;max-height:none;object-fit:cover}
-#build-gallery .db-feature img{height:auto;aspect-ratio:16/9;object-fit:contain;background:#08090b}
-#build-gallery figcaption{padding:18px 20px 20px;display:grid;gap:6px}
-#build-gallery figcaption strong{font-size:13px;letter-spacing:.12em;color:#f4f4f4}
-#build-gallery figcaption span{font-size:14px;color:#aeb3b9;line-height:1.5}
-@media(max-width:760px){#build-gallery .gallery{grid-template-columns:1fr!important}#build-gallery .db-feature{grid-column:auto}#build-gallery .gallery img{height:auto;max-height:340px;object-fit:contain}#build-gallery .db-feature img{max-height:none}}
+  /* ---------- Proof bar ---------- */
+  .proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+  .proof-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:30px 20px;border-left:1px solid var(--line-soft)}
+  .stat:first-child{border-left:none}
+  .stat-num{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:900;line-height:1;color:var(--text)}
+  .stat-num em{font-style:normal;color:var(--accent);font-size:.55em;font-weight:700;letter-spacing:.06em}
+  .stat-label{color:var(--muted);font-size:.76rem;margin-top:8px;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
+  @media(max-width:760px){
+    .proof-grid{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(odd){border-left:none}
+    .stat:nth-child(n+3){border-top:1px solid var(--line-soft)}
+  }
 
-#truck-culture .db-truck-visuals{display:grid;grid-template-columns:1fr 1fr;gap:16px}#truck-culture .db-truck-visuals img{width:100%;height:100%;max-height:460px;object-fit:contain;background:#08090b;border:1px solid #282b30}#truck-culture .db-truck-visuals img:first-child{grid-column:1/-1;aspect-ratio:16/9;max-height:none}#truck-culture .db-truck-visuals img:nth-child(2){grid-column:1/-1;max-height:500px}#truck-culture .editorial-heading{margin-bottom:24px}@media(max-width:700px){#truck-culture .db-truck-visuals{grid-template-columns:1fr}#truck-culture .db-truck-visuals img{height:auto;max-height:none}}
+  /* ---------- Sections ---------- */
+  section{padding:96px 0}
+  .sec-label{display:flex;align-items:center;gap:14px;color:var(--accent);font-weight:700;letter-spacing:.28em;font-size:.74rem;text-transform:uppercase;margin-bottom:20px}
+  .sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+  .sec-head{max-width:66ch;margin-bottom:44px}
+  .sec-head h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:900;line-height:1.05;letter-spacing:-.01em;margin-bottom:16px;text-transform:uppercase}
+  .sec-head p{color:var(--muted);font-size:1.04rem}
+  .sec-head p strong{color:var(--text);font-weight:600}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  @media(max-width:880px){.two{grid-template-columns:1fr;gap:36px}}
+  .imgbox{border:1px solid var(--line);background:var(--panel)}
+  .imgbox img{width:100%;display:block;object-fit:cover}
+  .imgbox figcaption{padding:12px 16px;color:var(--faint);font-size:.8rem;letter-spacing:.04em;border-top:1px solid var(--line-soft)}
+  .quote{border-left:2px solid var(--accent);padding:4px 0 4px 22px;font-size:1.2rem;font-weight:600;line-height:1.45;margin:28px 0;color:var(--text)}
+  .body-note{color:var(--muted);font-size:.98rem;max-width:56ch}
+  .text-link{display:inline-block;margin-top:22px;color:var(--accent);text-decoration:none;font-weight:600;font-size:.95rem;letter-spacing:.03em;border-bottom:1px solid rgba(224,27,34,.4);padding-bottom:2px}
+  .text-link:hover{border-bottom-color:var(--accent)}
 
-/* Laminar30 premium product gallery: original image assets remain entirely unchanged. */
-#build-gallery{background:linear-gradient(180deg,#090a0c 0%,#060607 58%,#0b0b0e 100%);border-top:1px solid #27282e}
-#build-gallery .laminar-collection-header{text-align:center;max-width:850px;margin:0 auto 38px}
-#build-gallery .laminar-brand-line{display:flex;align-items:center;justify-content:center;gap:17px;margin-bottom:30px;color:#9b9fa6;font-size:10px;font-weight:800;letter-spacing:.2em}
-#build-gallery .laminar-brand-line img{width:145px;height:60px;object-fit:contain;background:#000}
-#build-gallery .laminar-overline{font-size:11px;font-weight:800;color:#d2787e;letter-spacing:.23em;margin-bottom:12px}
-#build-gallery .laminar-collection-header h2{font-size:clamp(3.2rem,10vw,6.8rem);font-weight:900;line-height:.95;letter-spacing:-.075em}
-#build-gallery .laminar-collection-copy{color:#b4b6ba;max-width:620px;margin:20px auto 24px;font-size:clamp(.96rem,2vw,1.1rem)}
-#build-gallery .laminar-premium-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
-#build-gallery .laminar-premium-item{margin:0;min-width:0;background:linear-gradient(145deg,#151518,#0a0b0d);border:1px solid #323238;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.18)}
-#build-gallery .laminar-premium-lead,#build-gallery .laminar-premium-wide{grid-column:1/-1}
-#build-gallery .laminar-premium-image{display:flex;align-items:center;justify-content:center;background:#060708;padding:12px;min-height:0}
-#build-gallery .laminar-premium-image img{width:100%;height:520px;object-fit:contain;display:block}
-#build-gallery .laminar-premium-lead .laminar-premium-image img{height:690px}
-#build-gallery .laminar-premium-wide .laminar-premium-image img{height:600px}
-#build-gallery .laminar-premium-item figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 25px;border-top:1px solid #292b30}
-#build-gallery .laminar-premium-item figcaption div{display:grid;gap:6px}
-#build-gallery .laminar-index{color:#e0787d;font-size:10px;font-weight:800;letter-spacing:.22em}
-#build-gallery .laminar-premium-item strong{font-size:clamp(.95rem,2vw,1.23rem);color:#f0f0f1;line-height:1.35}
-#build-gallery .laminar-arrow{font-size:21px;color:#838791}
-#build-gallery .laminar-editorial-divider{display:flex;align-items:center;gap:16px;color:#858993;font-size:10px;font-weight:800;letter-spacing:.17em;margin:45px 0 25px}
-#build-gallery .laminar-editorial-divider:before,#build-gallery .laminar-editorial-divider:after{content:"";height:1px;flex:1;background:#34353a}
-#build-gallery .gallery img{object-fit:contain}
-@media(max-width:760px){
-#build-gallery .laminar-brand-line{flex-direction:column;gap:8px;letter-spacing:.12em}
-#build-gallery .laminar-brand-line img{width:185px;height:80px}
-#build-gallery .laminar-premium-grid{grid-template-columns:1fr;gap:18px}
-#build-gallery .laminar-premium-lead,#build-gallery .laminar-premium-wide{grid-column:auto}
-#build-gallery .laminar-premium-image{padding:8px}
-#build-gallery .laminar-premium-image img,#build-gallery .laminar-premium-lead .laminar-premium-image img,#build-gallery .laminar-premium-wide .laminar-premium-image img{width:100%;height:auto;max-height:none}
-#build-gallery .laminar-premium-item figcaption{padding:15px 16px}
-#build-gallery .laminar-editorial-divider{font-size:9px;letter-spacing:.08em;gap:8px;text-align:center}
-}
+  /* Spec sheet */
+  .spec-sheet{border-top:1px solid var(--line)}
+  .spec-row{display:flex;justify-content:space-between;gap:24px;padding:16px 2px;border-bottom:1px solid var(--line-soft)}
+  .spec-row .k{color:var(--muted);font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;padding-top:2px}
+  .spec-row .v{font-family:'Archivo';font-weight:700;font-size:1.02rem;text-align:right}
 
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--line-soft);border:1px solid var(--line-soft)}
+  @media(max-width:880px){.gallery{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.gallery{grid-template-columns:1fr}}
+  .gallery figure{background:var(--panel)}
+  .gallery img{width:100%;height:280px;object-fit:cover;display:block}
+  .gallery figcaption{padding:16px}
+  .gallery .g-num{color:var(--accent);font-family:'Archivo';font-weight:900;font-size:.8rem;letter-spacing:.2em}
+  .gallery .g-title{display:block;color:var(--text);font-weight:700;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 6px}
+  .gallery .g-cap{color:var(--muted);font-size:.86rem;line-height:1.5}
 
-/* Compact, unaltered Sierra image; user-uploaded video with native playback controls. */
-.engine-section{padding:44px 18px!important}
-.engine-frame{max-width:900px!important}
-.engine-photo{height:auto!important;max-height:265px!important}
-.engine-photo img{display:block;width:100%;height:265px!important;object-fit:contain!important;object-position:center!important;transform:none!important;background:#050506}
-.sierra-video-feature{padding:22px 22px 6px;border-top:1px solid #26272b;background:#0b0b0c}
-.sierra-video-heading{display:grid;gap:5px;margin-bottom:13px}
-.sierra-video-heading span{font-size:10px;color:#d76d75;letter-spacing:.16em;font-weight:800}
-.sierra-video-heading strong{font-size:clamp(1.15rem,3vw,1.65rem);color:#eee}
-.sierra-video-feature video{display:block;width:100%;max-height:430px;aspect-ratio:16/9;background:#000;object-fit:contain;border:1px solid #303035}
-.sierra-video-direct{display:inline-block;color:#e98d92;padding:11px 0 4px;font-size:13px;text-decoration:underline}
-@media(max-width:760px){
-.engine-section{padding:38px 14px!important}
-.engine-photo{max-height:190px!important}
-.engine-photo img{height:190px!important}
-.engine-copy{padding:19px 18px 23px!important}
-.sierra-video-feature{padding:18px 15px 5px}
-.sierra-video-feature video{max-height:260px}
-}
+  /* Pricing */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line-soft);border:1px solid var(--line-soft)}
+  @media(max-width:880px){.pricing{grid-template-columns:1fr}}
+  .price-card{background:var(--panel2);padding:36px 30px;display:flex;flex-direction:column}
+  .price-card .tag{color:var(--accent);font-weight:700;letter-spacing:.24em;font-size:.7rem;text-transform:uppercase}
+  .price-card h3{font-size:1.35rem;font-weight:900;margin:10px 0 2px;text-transform:uppercase;letter-spacing:.01em}
+  .price{font-family:'Archivo';font-size:2.3rem;font-weight:900;margin:16px 0 4px;line-height:1}
+  .price small{font-size:.9rem;color:var(--muted);font-weight:500;letter-spacing:.02em}
+  .price-card ul{list-style:none;margin:18px 0 28px;flex:1}
+  .price-card li{color:var(--muted);padding:7px 0 7px 20px;position:relative;font-size:.94rem;border-bottom:1px solid var(--line-soft)}
+  .price-card li:last-child{border-bottom:none}
+  .price-card li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:1px;background:var(--accent)}
+  .price-note{margin-top:20px;color:var(--faint);font-size:.88rem}
 
+  /* Shifter */
+  .shifter-imgs{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line-soft);border:1px solid var(--line-soft)}
+  .shifter-imgs img{width:100%;height:100%;min-height:260px;object-fit:cover;display:block}
+  .feature-list{list-style:none;border-top:1px solid var(--line)}
+  .feature-list li{padding:16px 2px;border-bottom:1px solid var(--line-soft);display:flex;gap:16px;align-items:baseline}
+  .feature-list .f-num{color:var(--accent);font-family:'Archivo';font-weight:900;font-size:.8rem;letter-spacing:.15em;flex-shrink:0}
+  .feature-list .f-txt{color:var(--muted);font-size:.98rem}
+  .feature-list .f-txt strong{color:var(--text);font-weight:600}
+
+  /* Closing */
+  .closing{position:relative;padding:150px 0;text-align:center;border-top:1px solid var(--line);background:url('logo-db.jpg') center 42%/cover no-repeat}
+  .closing::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.62)}
+  .closing .wrap{position:relative;z-index:1}
+  .closing .motto-big{font-family:'Archivo';font-weight:900;font-size:clamp(2rem,5.5vw,3.6rem);letter-spacing:-.01em;text-transform:uppercase;line-height:1.05}
+  .closing p{color:var(--muted);margin:20px auto 32px;max-width:52ch;font-size:1.02rem}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:56px 0 40px;background:var(--panel)}
+  .foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  footer .motto{font-family:'Archivo';font-weight:900;font-size:1.25rem;margin-bottom:10px;text-transform:uppercase}
+  footer p{color:var(--muted);font-size:.92rem;max-width:48ch}
+  .foot-links{display:flex;flex-direction:column;gap:10px}
+  .foot-links a{color:var(--muted);text-decoration:none;font-size:.9rem;letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+  .foot-links a:hover{color:var(--accent)}
+  .fine{margin-top:40px;padding-top:22px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.8rem;line-height:1.7}
+
+  /* Subtle reveal on scroll */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
 </style>
 </head>
 <body>
 
-  <div class="reservation-bar" style="position:relative;z-index:5;background:#aa0b12;border-bottom:1px solid #f24b55;text-align:center;padding:13px 16px;font:800 14px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase">
-    <a href="laminar30-request.html" style="color:#fff;text-decoration:none;display:block;min-height:24px" aria-label="Reserve your Laminar30 pair by requesting fitment">RESERVE YOUR LAMINAR30 PAIR &#8594;</a>
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#top" aria-label="Dayberry Blueprinting home">
+      <img class="logo-img" src="logo-db-header.jpg" alt="DB — Dayberry Blueprinting">
+    </a>
+    <nav class="nav-links">
+      <a href="#laminar30">Laminar30</a>
+      <a href="#data">Data</a>
+      <a href="#shifter">Shifter</a>
+      <a href="#cooling">Cooling</a>
+      <a href="laminar30-request.html">Fitment</a>
+      <a class="btn small" href="https://www.instagram.com/dayberry_blueprinting/" target="_blank" rel="noopener">DM “PRICE”</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Dayberry Blueprinting — Kent, Washington</p>
+        <h1>All the bark.<br><span class="dim">None of the drone.</span></h1>
+        <p class="lede">The Laminar30 <strong>APCS — Acoustic Pulse Conditioning System</strong> — deletes rasp and drone instead of muffling them away. Wide open, it's violent. At cruise, the cabin is so quiet <strong>the heater fan is louder than the exhaust</strong>. Developed, TIG-welded and tested in-house, on a real truck, at real RPM.</p>
+        <div class="hero-cta">
+          <a class="btn" href="laminar30-request.html">Request Fitment</a>
+          <a class="btn ghost" href="#data">See the data</a>
+        </div>
+      </div>
+      <figure class="hero-poster reveal">
+        <img src="hero-truck-clean.jpg" alt="Dayberry Blueprinting 2018 GMC Sierra at dusk — Laminar30 engineered exhaust system">
+        <figcaption><span>2018 GMC Sierra — the development platform</span><span>5.3L · BTR Stage 2 cam · long tubes</span></figcaption>
+      </figure>
+    </div>
   </div>
 
-  <header class="hero">
-    <div class="hero-card">
-      <div class="logo-window">
-        <img src="logo.jpg" alt="Dayberry Blueprinting logo">
-      </div>
-      <div class="hero-kicker">PRECISION FABRICATION / TESTED ENGINEERING</div><h1>Dayberry <span class="red">Blueprinting</span></h1>
-      <div class="tagline">Not Assembled. Engineered.</div>
-      <div style="margin-top:18px;font-size:clamp(1.15rem,3vw,1.6rem);font-weight:900;letter-spacing:.045em">LAMINAR<span class="red">30</span></div>
-      <div style="color:#e47880;font-size:.78rem;font-weight:800;letter-spacing:.16em;margin-top:2px">POWERED BY APCS™</div>
-      <p class="hero-copy">
-        Rotary engine blueprinting, performance exhaust engineering, and real-world fabrication backed by testing, measurements, and acoustic development.
-      </p>
-      <div class="hero-buttons">
-        <a class="button" href="laminar30-request.html">Reserve LAMINAR30</a>
-        <a class="button secondary" href="#build-gallery">View the Collection</a>
+  <!-- PROOF BAR -->
+  <div class="proof">
+    <div class="wrap proof-grid">
+      <div class="stat"><div class="stat-num">361 <em>WHP</em></div><div class="stat-label">Wheel horsepower — Dynojet</div></div>
+      <div class="stat"><div class="stat-num">381 <em>LB-FT</em></div><div class="stat-label">Wheel torque — Dynojet</div></div>
+      <div class="stat"><div class="stat-num">22.8 <em>MPG</em></div><div class="stat-label">Highway — 13.7 city, current tune</div></div>
+      <div class="stat"><div class="stat-num">433 <em>HZ</em></div><div class="stat-label">Root note at a clean 6,500 RPM pull</div></div>
+    </div>
+  </div>
+
+  <!-- 01 THE PRODUCT -->
+  <section id="laminar30">
+    <div class="wrap">
+      <p class="sec-label">01 — The Product</p>
+      <div class="two">
+        <div class="reveal">
+          <div class="sec-head" style="margin-bottom:24px">
+            <h2>Not a muffler.<br>Not a resonator.<br>APCS.</h2>
+            <p>The Laminar30 is an <strong>Acoustic Pulse Conditioning System</strong> — a name that had to be invented, because nothing on the shelf does what it does. Conventional parts choke the exhaust quieter. The APCS conditions the pulse itself, so the rasp and the in-cabin drone are gone while the bark and the throttle response stay.</p>
+          </div>
+          <p class="quote">“The drone pain happens inside the cabin. With Laminar30s, the cabin is so quiet the heater fan is louder than the exhaust.”</p>
+          <p class="body-note">Developed through repeated configurations on the Sierra test truck — wide-open-throttle pulls, cruise behavior, throttle-lift deceleration and spectrograph analysis. Not on a spreadsheet.</p>
+          <a class="text-link" href="laminar30.html">Full Laminar30 specs &amp; science →</a>
+        </div>
+        <div class="reveal">
+          <div class="spec-sheet">
+            <div class="spec-row"><span class="k">Material</span><span class="v">14-gauge 304 stainless</span></div>
+            <div class="spec-row"><span class="k">Welding</span><span class="v">TIG welded · back-purged</span></div>
+            <div class="spec-row"><span class="k">Inlet / Outlet</span><span class="v">3″ in / 3″ out</span></div>
+            <div class="spec-row"><span class="k">Length</span><span class="v">~30″ per unit</span></div>
+            <div class="spec-row"><span class="k">Connection</span><span class="v">V-band ready — hardware at additional cost</span></div>
+            <div class="spec-row"><span class="k">Configuration</span><span class="v">Single or pair</span></div>
+          </div>
+          <figure class="imgbox" style="margin-top:24px">
+            <img src="laminar30-pair.jpg" alt="A finished pair of Laminar30 units with DB plates and clean TIG welds" style="aspect-ratio:16/10">
+            <figcaption>A finished pair on the bench — DB plates, clean TIG welds, V-band clamps ready.</figcaption>
+          </figure>
+          <figure class="imgbox" style="margin-top:24px">
+            <img src="vband-closeup.jpg" alt="V-band connection and clean TIG weld with heat color on a Laminar30" style="aspect-ratio:4/3">
+            <figcaption>V-band connection, TIG welded and back-purged — the welds are the résumé.</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <section>
-      <div class="inner">
-        <div class="section-title">
-          <h2>Built Through <span class="red">Testing</span></h2>
-          <p>Real parts. Real vehicles. Multiple configurations. Actual data.</p>
-        </div>
-        <div class="cards">
-          <article class="card">
-            <h3>Rotary Blueprinting</h3>
-            <p>Precision Mazda rotary engine preparation focused on clearances, component selection, reliability and high-RPM performance.</p>
-            <span class="eyebrow">Mazda Rotary</span>
-          </article>
-          <article class="card">
-            <h3>LAMINAR30</h3>
-            <p>Stainless exhaust-flow development tested through WOT pulls, cruise behavior, deceleration testing and acoustic analysis.</p>
-            <span class="eyebrow">POWERED BY APCS™</span>
-          </article>
-          <article class="card">
-            <h3>Vehicle Development</h3>
-            <p>Hands-on testing using real street and performance vehicles to compare sound, response, flow behavior and drivability.</p>
-            <span class="eyebrow">Hands-On R&amp;D</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="engine-section">
-      <div class="engine-frame">
-        <div class="engine-photo">
-          <img src="truck-profile-fixed.jpg" alt="Actual GMC Sierra development truck">
-        </div>
-        <div class="sierra-video-feature">
-          <div class="sierra-video-heading"><span>DAYBERRY BLUEPRINTING / REAL-WORLD EXHAUST TESTING</span><strong>Hear the Difference.</strong></div>
-          <video id="laminar30-exhaust-highlight" controls playsinline preload="metadata" poster="truck-profile-fixed.jpg" aria-label="Twenty-second Laminar30 exhaust sound highlight">
-            <source src="laminar30-exhaust-feature-web.mp4#t=54,74" type="video/mp4">
-            <a href="laminar30-exhaust-feature-web.mp4">Watch the Laminar30 exhaust demonstration</a>
-          </video>
-          <a class="sierra-video-direct" href="laminar30-exhaust-feature-web.mp4">Open Laminar30 exhaust video ↗</a>
-        </div>
-        <div class="engine-copy">
-          <h2>Sierra <span class="red">Test Platform</span></h2>
-          <p>Gen V 5.3L • BTR Stage 2 cam • VVT retained • real-world Laminar30 development and exhaust testing.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="dark" id="laminar30">
-      <div class="inner">
-        <div class="split">
-          <div class="panel">
-            <h3>LAMINAR<span class="red">30</span></h3>
-            <p style="color:#e47880;font-weight:800;letter-spacing:.12em;font-size:.82rem">POWERED BY APCS™</p>
-            <p>APCS stands for Acoustic Pulse Conditioning System, Dayberry Blueprinting’s approach to shaping exhaust sound using smooth-wall expansion-and-contraction geometry.</p>
-            <p>LAMINAR30 is not a conventional muffler. It was developed through repeated exhaust configurations and real-world testing to shape exhaust character without simply choking sound away.</p>
-            <p>Testing has included wide-open-throttle acceleration, cruise behavior, throttle-lift/deceleration characteristics and spectrograph analysis.</p>
-            <p>Development testing on our Sierra has produced a strong, clean exhaust note with reduced unwanted rasp and ringing, while remaining refined during cruise and off-throttle operation.</p>
+  <!-- 02 THE DATA -->
+  <section id="data" style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <p class="sec-label">02 — The Data</p>
+      <div class="two">
+        <div class="reveal">
+          <div class="sec-head" style="margin-bottom:24px">
+            <h2>We've got data.</h2>
+            <p>The Sierra test truck put down <strong>361 wheel horsepower and 381 lb-ft</strong> on the Dynojet with the Laminar30 setup — and still returns <strong>22.8 MPG on the highway</strong>, even on a transmission tune that cruises at 1,800 RPM, right in the drone zone. Power didn't cost drivability.</p>
           </div>
-          <div class="panel">
-            <div class="spec"><strong>Construction:</strong> 14-gauge stainless steel</div>
-            <div class="spec"><strong>Welding:</strong> TIG welded • back-purged</div>
-            <div class="spec"><strong>Inlet:</strong> 3 inch</div>
-            <div class="spec"><strong>Outlet:</strong> 3 inch</div>
-            <div class="spec"><strong>Total length:</strong> Approximately 30 inches each</div>
-            <div class="spec"><strong>Testing:</strong> WOT, cruise, decel + frequency analysis</div>
-            <div class="spec"><strong>Development:</strong> Dayberry Blueprinting</div>
-          </div>
+          <p class="body-note">Configurations are compared on the same truck with spectrograph analysis — wide-open-throttle pulls, shift events, steady cruise and lift-off deceleration — so the clean high-RPM ladder and the quiet off-throttle behavior are visible, not just described. At 6,500 RPM the exhaust root note sits at 433 Hz: the same root note a V10 makes at 5,200 RPM.</p>
+          <a class="text-link" href="laminar30.html">Read the full breakdown →</a>
+        </div>
+        <figure class="imgbox reveal">
+          <img src="spectrogram-overpass.jpg" alt="Spectrogram of a 6,500 RPM overpass pull in the Sierra — 433 Hz root note at the shift, clean harmonic ladder, quiet after lift-off">
+          <figcaption>Measured from Jason's own in-cab clip — overpass pull, windows down. Root note at 433 Hz at the 6,500 RPM shift; after lift-off the level falls ~29 dB (relative swing from a phone recording, not absolute loudness). Up = higher pitch, bright = louder.</figcaption>
+        </figure>
+      </div>
+      <div class="reveal" style="margin-top:56px">
+        <div class="sec-head" style="margin-bottom:24px">
+          <h2>Same truck. Three setups.</h2>
+          <p>One truck, one variable at a time — current setup, Laminar30 only, and Super 10 only, measured from Jason's own clips.</p>
+        </div>
+        <figure class="imgbox" style="max-width:560px;margin:0 auto">
+          <img src="spectrogram.jpg" alt="Three-panel spectrogram comparison on the Sierra: current setup with Laminar30 and Super 10s, Laminar30 only, and Super 10 only">
+          <figcaption>WOT → shift → quiet decel on the Sierra test truck. Dashed white = shifts; dotted white = throttle lift. Measured from Jason's own clips.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 THE COLLECTION -->
+  <section id="collection">
+    <div class="wrap">
+      <p class="sec-label">03 — The Collection</p>
+      <div class="sec-head reveal">
+        <h2>From the bench to under the truck.</h2>
+        <p>Fabrication, finishing and installed testing — all actual Dayberry Blueprinting work, photographed in the shop.</p>
+      </div>
+      <div class="gallery reveal">
+        <figure>
+          <img src="laminar30-four.jpg" alt="Four finished Laminar30 units standing on the bench">
+          <figcaption><span class="g-num">01</span><span class="g-title">The Collection</span><span class="g-cap">Finished Laminar30 units on the bench, ready for fitment.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="laminar30-badge.jpg" alt="DB badge plate and clean TIG weld on a Laminar30">
+          <figcaption><span class="g-num">02</span><span class="g-title">Brand Details</span><span class="g-cap">DB badge plate, carried on every unit that leaves the bench.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="laminar30-shop.jpg" alt="Laminar30 on the shop bench with V-bands fitted">
+          <figcaption><span class="g-num">03</span><span class="g-title">Craftsmanship</span><span class="g-cap">On the bench, V-bands fitted — TIG welded and back-purged.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="laminar30-bench.jpg" alt="Laminar30 held in hand showing clean satin stainless finish">
+          <figcaption><span class="g-num">04</span><span class="g-title">Finish &amp; Identity</span><span class="g-cap">Clean satin stainless — the finish customers actually receive.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 PRICING -->
+  <section id="pricing" style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <p class="sec-label">04 — Pricing</p>
+      <div class="sec-head reveal">
+        <h2>Built to order. Priced straight.</h2>
+        <p>One-man shop — everything is built to order. <strong>Fitment is confirmed for your setup before ordering</strong>, so the hardware that shows up is the hardware that fits.</p>
+      </div>
+      <div class="pricing reveal">
+        <div class="price-card">
+          <p class="tag">Exhaust · APCS</p>
+          <h3>Laminar30 Pair</h3>
+          <div class="price">$1,100 <small>+ shipping</small></div>
+          <ul>
+            <li>Pair of Laminar30 APCS units</li>
+            <li>14-gauge 304 stainless, TIG welded, back-purged</li>
+            <li>V-band ready, ~30″ per unit — V-band hardware at additional cost</li>
+            <li>The rasp-and-drone fix, developed on the Sierra platform</li>
+          </ul>
+          <a class="btn" href="laminar30-request.html">Request Fitment</a>
+        </div>
+        <div class="price-card">
+          <p class="tag">Exhaust · APCS</p>
+          <h3>Laminar30 Single</h3>
+          <div class="price">$600 <small>+ shipping</small></div>
+          <ul>
+            <li>One Laminar30 APCS unit</li>
+            <li>14-gauge 304 stainless, TIG welded, back-purged</li>
+            <li>V-band ready, ~30″ long — V-band hardware not included</li>
+            <li>For single-exit and custom layouts</li>
+          </ul>
+          <a class="btn" href="laminar30-request.html">Request Fitment</a>
+        </div>
+        <div class="price-card">
+          <p class="tag">FD RX-7 · Drivetrain</p>
+          <h3>FD Short Shifter</h3>
+          <div class="price">$749 <small>+ shipping</small></div>
+          <ul>
+            <li>One-piece TIG-welded lever</li>
+            <li>~1.5″ height reduction, shorter throw</li>
+            <li>OEM-like engagement, weighted 610 g knob</li>
+            <li>Built for the FD RX-7</li>
+          </ul>
+          <a class="btn" href="laminar30-request.html">Request Fitment</a>
+        </div>
+        <div class="price-card">
+          <p class="tag">Cooling · 2007–2014 Trucks</p>
+          <h3>Cooling Package</h3>
+          <div class="price">$599 <small>shipped</small></div>
+          <ul>
+            <li>Full all-aluminum radiator — aluminum end tanks, TIG welded</li>
+            <li>Lower-temperature thermostat assembly for your truck</li>
+            <li>Fresh coolant temperature sensor</li>
+            <li>Fan-rewire crimp jumper included — 2 ft 14-gauge wire, crimps, zip ties</li>
+            <li>The same setup we run — tried and true since 2020</li>
+          </ul>
+          <a class="btn" href="laminar30-request.html">Request Fitment</a>
+        </div>
+        <div class="price-card">
+          <p class="tag">Cooling · 2014–2018 Trucks</p>
+          <h3>Cooling Package — Gen 5</h3>
+          <div class="price">$599 <small>shipped</small></div>
+          <ul>
+            <li>Full all-aluminum radiator — aluminum end tanks, TIG welded</li>
+            <li>Lower-temperature thermostat housing assembly for your truck</li>
+            <li>Fresh coolant temperature sensor</li>
+            <li>Transmission thermal bypass kit, ~20° cooler</li>
+            <li>Fan-rewire crimp jumper included — 2 ft 14-gauge wire, crimps, zip ties</li>
+            <li>Built around the 2018 Sierra development truck — tried and true since 2020</li>
+          </ul>
+          <a class="btn" href="laminar30-request.html">Request Fitment</a>
         </div>
       </div>
-    </section>
+      <p class="price-note">Shipping is quoted with your fitment. Prefer to talk first? <a href="https://www.instagram.com/dayberry_blueprinting/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:600">DM “PRICE” on Instagram</a>.</p>
+    </div>
+  </section>
 
-    <section id="pricing"><div class="inner"><div class="section-title"><h2>LAMINAR30 <span class="red">Pricing</span></h2><p style="color:#e47880;font-size:.82rem;font-weight:800;letter-spacing:.13em">POWERED BY APCS™</p><p>Introductory pricing on engineered 3-inch stainless exhaust components.</p></div><div class="pricing-grid">
-<div class="price-card featured"><h3>LAMINAR30 Pair · Introductory Price</h3><div class="price">$1,100</div><p><strong style="color:#fff">SAVE $100 ON A PAIR</strong></p><p>Two singles would cost $1,200. Get the pair for $1,100.</p><p>Shipping additional.</p></div>
-<div class="price-card"><h3>LAMINAR30 Single</h3><div class="price">$600</div><p>One TIG-welded stainless Laminar30 unit. Shipping additional.</p></div>
-<div class="price-card"><h3>Fitment &amp; Hardware</h3><div class="price" style="font-size:2rem">Confirm Fitment</div><p>V-band configuration available at additional cost.</p><p><a class="button" href="laminar30-request.html">Request Fitment</a></p></div>
-</div><p class="price-note">Shipping additional. Fitment and availability confirmed before ordering. <a href="laminar30.html" style="color:#ff6b6b;text-decoration:underline">View Laminar30 details.</a></p></div></section>
-
-    <section class="dark" id="build-gallery">
-      <div class="inner">
-        <div class="laminar-collection-header">
-          <div class="laminar-brand-line"><img src="logo.jpg" alt="Original Dayberry Blueprinting logo" loading="lazy"><span>DAYBERRY BLUEPRINTING / PRODUCT COLLECTION</span></div>
-          <p class="laminar-overline">PRECISION STAINLESS / REAL PRODUCT PHOTOGRAPHY</p>
-          <h2>LAMINAR<span class="red">30</span></h2>
-          <p class="laminar-overline" style="margin-top:16px">POWERED BY APCS™</p>
-          <p class="laminar-collection-copy">Engineered acoustic character. Real-world tested. Explore the actual TIG-welded stainless assemblies and Dayberry-branded details.</p>
-          <a class="button" href="laminar30-request.html">Request LAMINAR30 Fitment</a>
+  <!-- 05 COOLING PACKAGE -->
+  <section id="cooling">
+    <div class="wrap">
+      <p class="sec-label">05 — Cooling Package</p>
+      <div class="two">
+        <div class="reveal">
+          <img src="cooling-kit.png" alt="Dayberry Blueprinting cooling package — all-aluminum radiator, thermostat assembly, temp sensor, thermal bypass kit" style="width:100%;display:block;border:1px solid var(--line-soft)">
+          <img src="cooling-kit-gen5.png" alt="Dayberry Blueprinting Gen 5 cooling package for 2014–2018 trucks — 3-row all-aluminum radiator, thermostat assembly, temp sensor, thermal bypass kit" style="width:100%;display:block;border:1px solid var(--line-soft);margin-top:16px">
         </div>
-        <div class="laminar-premium-grid">
-          <figure class="laminar-premium-item laminar-premium-lead">
-            <div class="laminar-premium-image"><img loading="eager" decoding="async" src="IMG_7906.jpeg" alt="Four original Dayberry Laminar30 stainless units standing together"></div>
-            <figcaption><div><span class="laminar-index">01 / THE COLLECTION</span><strong>Built in stainless. Finished with purpose.</strong></div><span class="laminar-arrow" aria-hidden="true">↗</span></figcaption>
-          </figure>
-          <figure class="laminar-premium-item">
-            <div class="laminar-premium-image"><img loading="lazy" decoding="async" src="IMG_7916.jpeg" alt="Original close-up photograph of Dayberry Laminar30 branding on stainless steel"></div>
-            <figcaption><div><span class="laminar-index">02 / BRAND DETAILS</span><strong>The Dayberry signature.</strong></div><span class="laminar-arrow" aria-hidden="true">↗</span></figcaption>
-          </figure>
-          <figure class="laminar-premium-item">
-            <div class="laminar-premium-image"><img loading="lazy" decoding="async" src="IMG_7917.jpeg" alt="Original close-up photograph showing Laminar30 stainless fabrication and TIG welds"></div>
-            <figcaption><div><span class="laminar-index">03 / CRAFTSMANSHIP</span><strong>TIG-welded construction.</strong></div><span class="laminar-arrow" aria-hidden="true">↗</span></figcaption>
-          </figure>
-          <figure class="laminar-premium-item laminar-premium-wide">
-            <div class="laminar-premium-image"><img loading="lazy" decoding="async" src="IMG_7918.jpeg" alt="Original close-up Laminar30 photo featuring Dayberry stainless brand plaques"></div>
-            <figcaption><div><span class="laminar-index">04 / FINISH &amp; IDENTITY</span><strong>Stainless steel. Distinctly Dayberry.</strong></div><span class="laminar-arrow" aria-hidden="true">↗</span></figcaption>
-          </figure>
-        </div>
-        <div class="laminar-editorial-divider"><span>DEVELOPED ON THE ROAD / BUILT FOR THE REAL WORLD</span></div>
-        <div class="gallery">
-          <figure class="gallery-card db-feature"><img loading="lazy" decoding="async" src="dayberry-elevation-feature.jpg" alt="Dayberry Blueprinting Sierra Elevation promotional design"><figcaption><strong>THE DAYBERRY VISION</strong></figcaption></figure>
-          <figure class="gallery-card"><img loading="lazy" decoding="async" src="laminar-installed.jpg" alt="Real stainless exhaust installation under Dayberry's Sierra test truck"><figcaption><strong>ENGINEERED IN STAINLESS</strong><span>Actual exhaust fabrication and installation on the development truck.</span></figcaption></figure>
-          <figure class="gallery-card"><img loading="lazy" decoding="async" src="truck-profile-fixed.jpg" alt="Dayberry's real GMC Sierra development platform"><figcaption><strong>REAL-WORLD DEVELOPMENT</strong><span>The Sierra used for street testing, sound evaluation and refinement.</span></figcaption></figure>
+        <div class="reveal">
+          <h2>Heat kills transmissions.<br>This is the fix.</h2>
+          <p>We've been beating on our Sierra for 40,000-plus miles and people keep asking why it isn't breaking. This is why. The same cooling setup we run on the development truck, packaged as a parts kit for 2007–2014 trucks and 2014–2018 Gen 5 trucks.</p>
+          <ul>
+            <li><strong>Full all-aluminum radiator</strong> — aluminum end tanks, TIG welded, no plastic tanks</li>
+            <li><strong>Lower-temperature thermostat assembly</strong> matched to your truck</li>
+            <li><strong>Fresh coolant temperature sensor</strong></li>
+            <li><strong>Fan-rewire crimp jumper</strong> included — 2 ft 14-gauge wire, crimps, zip ties</li>
+          </ul>
+          <p><strong>$599 shipped.</strong> Parts kit — install it yourself or have your local shop do it. Results vary by truck, transmission and converter condition.</p>
+          <a class="btn" href="laminar30-request.html">Request Fitment</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section>
-      <div class="inner">
-        <div class="data-grid">
-          <div class="data-copy">
-            <h3>We’ve Got <span class="red">Data.</span></h3>
-            <p>LAMINAR30, powered by APCS™, has been evaluated across multiple exhaust configurations, including standalone operation and integration with existing performance mufflers. Testing examines wide-open-throttle acoustics, frequency response, cruise characteristics, and deceleration behavior.</p>
-            <p>Spectrograph analysis makes the WOT sections, shift events and quiet deceleration behavior visible instead of relying only on subjective sound descriptions.</p>
+  <!-- 06 SHIFTER -->
+  <section id="shifter">
+    <div class="wrap">
+      <p class="sec-label">06 — FD RX-7 Short Shifter</p>
+      <div class="two">
+        <div class="reveal">
+          <div class="shifter-imgs">
+            <img src="fd-shifter-kit-HQ.jpg" alt="Dayberry FD RX-7 short shifter kit">
+            <img src="fd-shifter-new.jpeg" alt="Dayberry FD RX-7 short shifter with weighted knob">
           </div>
-          <div class="spectro-crop">
-            <img src="spectrogram.jpg" alt="Laminar30 exhaust spectrograph comparison" style="display:block;width:100%;height:440px;object-fit:cover;object-position:center 48%">
+        </div>
+        <div class="reveal">
+          <div class="sec-head" style="margin-bottom:24px">
+            <h2>Shorter. Tighter.<br>Still a Mazda shift.</h2>
+            <p>Most short shifters trade feel for throw. This one doesn't. Built for the FD RX-7 with the same measure-twice discipline as the exhaust program — and rotary blueprinting — that comes out of this shop.</p>
           </div>
+          <ul class="feature-list">
+            <li><span class="f-num">01</span><span class="f-txt"><strong>OEM-like engagement</strong> — Mazda steel springs and a Delrin top bushing keep the factory feel.</span></li>
+            <li><span class="f-num">02</span><span class="f-txt"><strong>~1.5″ height reduction</strong> — shorter, tighter throw without the notchiness.</span></li>
+            <li><span class="f-num">03</span><span class="f-txt"><strong>610 g weighted knob</strong> — red SSCO Candy Red 55 mm sphere, real heft in hand.</span></li>
+            <li><span class="f-num">04</span><span class="f-txt"><strong>One-piece TIG design</strong> — a single welded lever, not a loose two-piece kit.</span></li>
+          </ul>
+          <a class="btn" href="laminar30-request.html" style="margin-top:28px">Request Fitment</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
+  <!-- CLOSING -->
+  <div class="closing">
+    <div class="wrap reveal">
+      <p class="motto-big">Not Assembled. Engineered.</p>
+      <p>Dayberry Blueprinting — fabrication, experimentation and actual vehicle testing. Laminar30 APCS, rotary blueprinting, and FD RX-7 hardware, out of Kent, Washington.</p>
+      <a class="btn" href="laminar30-request.html">Request Fitment</a>
+    </div>
+  </div>
 
-    <section class="dark" id="fd-shifter">
-      <div class="inner">
-        <div class="section-title">
-          <h2>FD RX-7 <span class="red">Short Shifter</span></h2>
-          <p>Dayberry Blueprinting one-piece FD shifter developed for shorter throws without giving up the OEM feel.</p>
-        </div>
+</main>
 
-        <div class="split">
-          <div class="panel">
-            <h3>DAYBERRY FD SHORT SHIFTER</h3>
-            <p>
-              Built around the FD RX-7 shifter geometry for a noticeably shorter, tighter shift while keeping the engagement smooth and familiar.
-            </p>
-            <div class="spec"><strong>Price:</strong> $749 + shipping</div>
-            <div class="spec"><strong>Shift feel:</strong> OEM-like engagement</div>
-            <div class="spec"><strong>Height reduction:</strong> Approximately 1.5 inches</div>
-            <div class="spec"><strong>Red weighted knob:</strong> 610 grams • SSCO Candy Red SR 55mm sphere</div>
-            <div class="spec"><strong>Construction:</strong> TIG-welded one-piece design</div>
-            <div class="spec"><strong>Spring setup:</strong> OEM Mazda steel springs</div>
-            <div class="spec"><strong>Upper support:</strong> Delrin top bushing</div>
-            <div class="spec"><strong>Development:</strong> Dayberry Blueprinting</div>
-          </div>
-
-          <div class="panel">
-            <h3>Developed, Not Just Shortened</h3>
-            <p>
-              The goal was not simply to cut the lever down. The spacer geometry, spring setup and support were tested together to keep the shifter feeling natural while reducing throw and overall height.
-            </p>
-            <p>
-              The finished design uses a TIG-welded one-piece lever rather than the loose two-piece arrangement found in many generic kits.
-            </p>
-          </div>
-        </div>
-
-        <div class="gallery" style="margin-top:22px">
-          <figure class="gallery-card">
-            <div class="gallery-media">
-              <img src="fd-shifter-kit-HQ.jpg?v=20260925d" alt="Dayberry Blueprinting FD RX-7 short shifter kit">
-            </div>
-            <figcaption class="gallery-copy">
-              <h4>FD Short Shifter Kit</h4>
-              <p>Dayberry Blueprinting FD RX-7 short shifter components and weighted knob setup.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="gallery-card">
-            <div class="gallery-media">
-              <img src="fd-shifter-new.jpeg?v=20260925e" alt="Dayberry Blueprinting FD RX-7 shifter assembly">
-            </div>
-            <figcaption class="gallery-copy">
-              <h4>Shifter Assembly</h4>
-              <p>One-piece TIG-welded FD shifter assembly developed for shorter throws and OEM-like engagement.</p>
-            </figcaption>
-          </figure>
-        </div>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="wordmark" href="#top" style="margin-bottom:14px"><img class="logo-img" src="logo-db-header.jpg" alt="DB — Dayberry Blueprinting"></a>
+        <p class="motto">Not Assembled. Engineered.</p>
+        <p>Dayberry Blueprinting — Kent, Washington. No other truck sounds like it.</p>
       </div>
-    </section>
-
-    <section class="truck-editorial" id="truck-culture"><div class="inner"><div class="editorial-heading"><span class="eyebrow">DAYBERRY BLUEPRINTING / SIERRA ELEVATION</span><h2>Built to stand <span class="red">apart.</span></h2></div><div class="db-truck-visuals"><img loading="lazy" src="dayberry-elevation-feature.jpg" alt="Dayberry Blueprinting Sierra Elevation promotional design"><img loading="lazy" src="truck-profile-fixed.jpg" alt="Actual GMC Sierra development truck"></div></div></section>
-
-    <section class="truck-section">
-      <div class="truck-frame">
-        <div class="truck-photo">
-          <img src="truck-profile-fixed.jpg" alt="Black GMC Sierra side profile">
-        </div>
-        <div class="truck-copy-box">
-          <h2>Not Assembled. <span class="red">Engineered.</span></h2>
-          <p>Dayberry Blueprinting combines fabrication, experimentation and actual vehicle testing instead of treating performance parts like decorative jewelry.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <h2>Dayberry Blueprinting</h2>
-    <p>THE FUTURE OF EXHAUST ACOUSTICS.</p>
-    <p>NOT ASSEMBLED. ENGINEERED.</p>
-    <p>© 2026 Dayberry Blueprinting</p>
-  </footer>
+      <nav class="foot-links">
+        <a href="#laminar30">Laminar30</a>
+        <a href="#data">Data</a>
+        <a href="#shifter">FD Shifter</a>
+        <a href="#cooling">Cooling Package</a>
+        <a href="laminar30-request.html">Request Fitment</a>
+        <a href="https://www.instagram.com/dayberry_blueprinting/" target="_blank" rel="noopener">@dayberry_blueprinting ↗</a>
+      </nav>
+    </div>
+    <p class="fine">© Dayberry Blueprinting. Laminar30 and APCS (Acoustic Pulse Conditioning System) are Dayberry Blueprinting products. Dyno figures measured on the Sierra development vehicle (Dynojet, wheel horsepower); your results vary with your combination. Fuel economy measured on the same truck, current tune.</p>
+  </div>
+</footer>
 
 <script>
-/* Play only the 20-second exhaust highlight from the original uploaded video. */
-(function () {
-  const clip = document.getElementById('laminar30-exhaust-highlight');
-  if (!clip) return;
-  const start = 54, end = 74;
-  clip.addEventListener('loadedmetadata', function () {
-    if (clip.currentTime < start || clip.currentTime >= end) clip.currentTime = start;
-  });
-  clip.addEventListener('play', function () {
-    if (clip.currentTime < start || clip.currentTime >= end) clip.currentTime = start;
-  });
-  clip.addEventListener('timeupdate', function () {
-    if (clip.currentTime >= end) { clip.pause(); clip.currentTime = start; }
-  });
-})();
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function(el){ io.observe(el); });
+  })();
 </script>
+
 </body>
 </html>
